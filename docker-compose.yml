@@ -1,0 +1,46 @@
+version: '3.9'
+
+services:
+  web:
+    build:
+      context: ./EmployeeManagement
+      dockerfile: Dockerfile
+    container_name: employeemanagement_app
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=Employee;User Id=sa;Password=S3cure!P@ss2026;TrustServerCertificate=True;MultipleActiveResultSets=true
+    volumes:
+      - ./EmployeeManagement:/app
+    depends_on:
+      - sqlserver
+    networks:
+      - employnet
+    restart: always
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: employeemanagement_sql
+    environment:
+      SA_PASSWORD: "S3cure!P@ss2026"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    networks:
+      - employnet
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P S3cure!P@ss2026 -Q 'SELECT 1' || exit 0"]
+      interval: 10s
+      retries: 10
+      timeout: 10s
+      start_period: 30s
+    volumes:
+      - sql_data:/var/opt/mssql
+    restart: always
+
+networks:
+  employnet:
+
+volumes:
+  sql_data:

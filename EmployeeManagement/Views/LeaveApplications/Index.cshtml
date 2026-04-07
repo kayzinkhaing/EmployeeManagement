@@ -1,0 +1,110 @@
+﻿@model IEnumerable<EmployeeManagement.Models.LeaveApplication>
+
+@{
+    ViewData["Title"] = "Leave Applications";
+}
+
+<div class="container mt-4">
+
+    <h3 class="mb-3">Leave Applications</h3>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create New
+        </a>
+    </p>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Employee</th>
+                <th>No Of Days</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Duration</th>
+                <th>Leave Type</th>
+                <th>Attachment</th>
+                <th>Status</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Employee?.FullName</td>
+                    <td>@item.NoOfDays</td>
+                    <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Duration?.Description</td>
+                    <td>@item.LeaveType?.Name</td>
+                    <td>@item.Attachment</td>
+
+                    <!-- ✅ STATUS BADGE -->
+                    <td>
+                        @{
+                            var status = item.Status?.Description;
+                            var badgeClass = "secondary";
+
+                            if (status == "Awaiting Approval") badgeClass = "warning";
+                            else if (status == "Approved") badgeClass = "success";
+                            else if (status == "Rejected") badgeClass = "danger";
+                        }
+
+                        <span class="badge bg-@badgeClass px-3 py-2">
+                            @status
+                        </span>
+                    </td>
+
+                    <!-- ✅ ACTION DROPDOWN -->
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                                Actions
+                            </button>
+
+                            <ul class="dropdown-menu">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                           asp-action="ApproveLeave"
+                                           asp-route-id="@item.Id">
+                                        Approve / Reject
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                           asp-action="Edit"
+                                           asp-route-id="@item.Id">
+                                        Edit
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                           asp-action="Details"
+                                           asp-route-id="@item.Id">
+                                        View
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-danger"
+                                           asp-action="Delete"
+                                           asp-route-id="@item.Id">
+                                        Delete
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

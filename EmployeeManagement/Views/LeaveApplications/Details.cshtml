@@ -1,0 +1,82 @@
+﻿@model EmployeeManagement.Models.LeaveApplication
+
+@{
+    ViewData["Title"] = "Leave Details";
+}
+
+<div class="container mt-4">
+
+    <h3 class="mb-4">Leave Application Details</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered">
+
+            <tbody>
+
+                <tr>
+                    <th>Employee</th>
+                    <td>@Model.Employee?.FirstName</td>
+
+                    <th>Leave Type</th>
+                    <td>@Model.LeaveType?.Name</td>
+                </tr>
+
+                <tr>
+                    <th>Duration</th>
+                    <td>@Model.Duration?.Description</td>
+
+                    <th>Status</th>
+                    <td>@Model.Status?.Description</td>
+                </tr>
+
+                <tr>
+                    <th>Start Date</th>
+                    <td>@Model.StartDate.ToString("yyyy-MM-dd")</td>
+
+                    <th>End Date</th>
+                    <td>@Model.EndDate.ToString("yyyy-MM-dd")</td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>@Model.Description</td>
+
+                    <th>Attachment</th>
+                    <td>@Model.Attachment</td>
+                </tr>
+
+                <tr>
+                    <th>Approved By</th>
+                    <td>@Model.ApprovedById</td>
+
+                    <th>Approved On</th>
+                    <td>@Model.ApprovedOn.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+
+                <tr>
+                    <th>Created By</th>
+                    <td>@Model.CreatedById</td>
+
+                    <th>Created On</th>
+                    <td>@Model.CreatedOn.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+
+                <tr>
+                    <th>Modified By</th>
+                    <td>@Model.ModifiedById</td>
+
+                    <th>Modified On</th>
+                    <td>@Model.ModifiedOn?.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+
+</div>

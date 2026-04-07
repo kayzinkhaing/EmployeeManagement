@@ -1,0 +1,82 @@
+﻿@model EmployeeManagement.Models.LeaveApplication
+
+@{
+    ViewData["Title"] = "Approve Leave";
+}
+
+<div class="container mt-4">
+
+    <h3 class="mb-4">Approve Leave Application</h3>
+
+    <form asp-action="ApproveLeave" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <table class="table table-bordered">
+
+            <tbody>
+
+                <tr>
+                    <th>Employee</th>
+                    <td>@Model.Employee?.FirstName</td>
+
+                    <th>Leave Type</th>
+                    <td>@Model.LeaveType?.Name</td>
+                </tr>
+
+                <tr>
+                    <th>Duration</th>
+                    <td>@Model.Duration?.Description</td>
+
+                    <th>Status</th>
+                    <td>@Model.Status?.Description</td>
+                </tr>
+
+                <tr>
+                    <th>Start Date</th>
+                    <td>@Model.StartDate.ToString("yyyy-MM-dd")</td>
+
+                    <th>End Date</th>
+                    <td>@Model.EndDate.ToString("yyyy-MM-dd")</td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td colspan="3">@Model.Description</td>
+                </tr>
+
+                <tr>
+                    <th>Attachment</th>
+                    <td colspan="3">@Model.Attachment</td>
+                </tr>
+
+                <tr>
+                    <th>Remark</th>
+                    <td colspan="3">
+                        <textarea name="Remark" class="form-control" rows="3" placeholder="Enter remark (optional)"></textarea>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div class="mt-3">
+
+            <button type="submit" name="actionType" value="Approve" class="btn btn-success">
+                Approve
+            </button>
+
+            <button type="submit" name="actionType" value="Reject" class="btn btn-danger">
+                Reject
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
